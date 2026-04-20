@@ -362,9 +362,9 @@ button:active:not(:disabled), .btn-ripple:active {
         }
     }
 
-    /* ============================================
-   滾動條美化
-   ============================================ */
+/* ============================================
+    滾動條美化
+    ============================================ */
     ::-webkit-scrollbar {
         height: 6px;
         width: 6px;
@@ -385,6 +385,217 @@ button:active:not(:disabled), .btn-ripple:active {
 
     ::-webkit-scrollbar-thumb:hover {
         background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(139, 92, 246, 0.8));
+    }
+
+    /* ============================================
+    Select Dropdown Styling Enhancement
+    ============================================ */
+    select {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    select:hover {
+        filter: brightness(0.95);
+    }
+
+    select option {
+        padding: 8px 12px;
+        background: white;
+        color: #334155;
+    }
+
+    /* ============================================
+    Enhanced Input Focus States
+    ============================================ */
+    input[type="date"] {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    input[type="date"]:hover {
+        background-color: rgba(99, 102, 241, 0.05);
+    }
+
+    /* ============================================
+    Enhanced Card Hover Effects
+    ============================================ */
+    .project-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .project-card:hover {
+        transform: translateX(4px);
+    }
+
+    .project-card.selected {
+        transform: translateX(4px);
+    }
+
+    /* ============================================
+    Button Micro-interactions
+    ============================================ */
+    .btn-icon {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-icon:hover {
+        transform: scale(1.1);
+    }
+
+    .btn-icon:active {
+        transform: scale(0.95);
+    }
+
+    /* ============================================
+    Calendar Cell Enhanced Interactions
+    ============================================ */
+    .calendar-cell {
+        transition: all 0.2s ease;
+    }
+
+    .calendar-cell:hover .quick-add-btn {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* ============================================
+    Toast Improvements
+    ============================================ */
+    .toast-enter-active {
+        animation: toast-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast-leave-active {
+        animation: toast-out 0.3s ease-in forwards;
+    }
+
+    @keyframes toast-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px) translateX(-50%) scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) translateX(-50%) scale(1);
+        }
+    }
+
+    @keyframes toast-out {
+        to {
+            opacity: 0;
+            transform: translateY(10px) translateX(-50%) scale(0.95);
+        }
+    }
+
+    /* ============================================
+    Skeleton Loading Animation
+    ============================================ */
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    .skeleton {
+        background: linear-gradient(90deg, 
+            #f1f5f9 25%, 
+            #e2e8f0 50%, 
+            #f1f5f9 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+
+    /* ============================================
+    Focus Visible Improvements
+    ============================================ */
+    *:focus-visible {
+        outline: 2px solid #6366f1;
+        outline-offset: 2px;
+    }
+
+    .dark *:focus-visible {
+        outline-color: #818cf8;
+    }
+
+    /* ============================================
+    Smooth Page Transitions
+    ============================================ */
+    .tab-content {
+        animation: tab-fade-in 0.3s ease-out;
+    }
+
+    @keyframes tab-fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ============================================
+    Enhanced Kanban Columns
+    ============================================ */
+    .kanban-column {
+        transition: all 0.2s ease;
+    }
+
+    .kanban-column.drag-over {
+        background-color: rgba(99, 102, 241, 0.05);
+        border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    /* ============================================
+    Progress Ring Animation
+    ============================================ */
+    @keyframes progress-ring {
+        0% {
+            stroke-dashoffset: 100;
+        }
+    }
+
+    /* ============================================
+    Improved Modal Backdrop
+    ============================================ */
+    .modal-backdrop {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* ============================================
+    Task Status Badges Enhancement
+    ============================================ */
+    .status-badge {
+        transition: all 0.2s ease;
+    }
+
+    .status-badge:hover {
+        transform: scale(1.05);
+    }
+
+    /* ============================================
+    Print Optimization
+    ============================================ */
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: white !important;
+            color: black !important;
+        }
+
+        .print-card {
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+        }
     }
 
     /* ============================================

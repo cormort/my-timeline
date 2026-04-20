@@ -624,6 +624,58 @@ createApp({
       }
     },
 
+    // --- 快速新增任務與導航 ---
+    quickAddTask(date) {
+      // 開啟新專案 modal 並預設日期
+      if (!this.activeProjects.length) {
+        this.showNewProjectModal = true;
+        return;
+      }
+      // 如果有選中的專案，直接新增任務
+      if (this.activeProject) {
+        this.selectedPid = this.activeProject.id;
+        this.addActivity();
+        // 設定日期
+        const newAct = this.activeProject.activities[this.activeProject.activities.length - 1];
+        if (newAct) {
+          newAct.date = date;
+        }
+        this.showToastMsg(`已新增任務至 ${date}`);
+      } else {
+        // 選取第一個專案
+        this.selectedPid = this.activeProjects[0].id;
+        this.addActivity();
+        const newAct = this.activeProject.activities[this.activeProject.activities.length - 1];
+        if (newAct) {
+          newAct.date = date;
+        }
+        this.showToastMsg(`已新增任務至 ${date}`);
+      }
+      this.currentTab = 'project';
+    },
+
+    goToTask(task) {
+      this.selectedPid = task.projectId;
+      this.currentTab = 'project';
+      this.showToastMsg(task.name);
+    },
+
+    sortProjects() {
+      this.projects.sort((a, b) => {
+        // 進行中的排在前面
+        if (a.status !== b.status) {
+          return a.status === 'active' ? -1 : 1;
+        }
+        // 風險數量多的排在前面
+        const riskA = this.getRiskCount(a).blocked + this.getRiskCount(a).risk;
+        const riskB = this.getRiskCount(b).blocked + this.getRiskCount(b).risk;
+        if (riskA !== riskB) return riskB - riskA;
+        // 進度低的排在前面
+        return this.calculateProgress(a) - this.calculateProgress(b);
+      });
+      this.showToastMsg('專案已排序');
+    },
+
     // --- 專案操作 ---
     createFromTemplate(tpl) {
       const id = Date.now();

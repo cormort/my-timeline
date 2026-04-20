@@ -121,7 +121,7 @@
 
       <!-- Header -->
       <header
-        :class="[themeClasses.card, 'glass no-print flex flex-col md:flex-row justify-between items-center mb-6 p-6 rounded-2xl border shadow-lg transition-theme relative overflow-hidden']"
+        :class="[themeClasses.card, 'glass no-print flex flex-col md:flex-row justify-between items-center mb-6 p-4 md:p-6 rounded-2xl border shadow-lg transition-theme relative overflow-hidden']"
       >
         <!-- 背景裝飾 -->
         <div
@@ -131,32 +131,34 @@
           class="absolute -bottom-10 -left-10 w-32 h-32 bg-gradient-to-br from-cyan-500/15 to-blue-500/15 rounded-full blur-2xl"
         ></div>
 
-        <div class="flex items-center gap-4 mb-4 md:mb-0 relative z-10">
+        <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-0 relative z-10">
           <div
-            class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-2xl logo-animated"
+            class="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl md:text-2xl logo-animated"
           >
             <i class="fa-solid fa-layer-group"></i>
           </div>
           <div>
             <h1
-              :class="[themeClasses.brand, 'text-2xl font-black tracking-tight']"
+              :class="[themeClasses.brand, 'text-lg md:text-2xl font-black tracking-tight whitespace-nowrap']"
             >
-              ✨ 專案計畫管理平台 💎
+              專案計畫管理平台
               <span
-                class="text-[10px] align-top bg-gradient-to-r from-indigo-500 to-purple-600 sakura:from-pink-400 sakura:to-rose-500 text-white px-2 py-0.5 rounded-full ml-1 font-bold"
-                >v2.1.5 🚀</span
+                class="text-[9px] md:text-[10px] align-top bg-gradient-to-r from-indigo-500 to-purple-600 sakura:from-pink-400 sakura:to-rose-500 text-white px-1.5 md:px-2 py-0.5 rounded-full ml-1 font-bold hidden sm:inline"
+                >v2.1.5</span
               >
             </h1>
-            <p class="text-sm opacity-50 font-bold flex items-center gap-2">
-              🎀 專案組合管理系統 (PPM) 📂
+            <p class="text-xs md:text-sm opacity-50 font-bold flex items-center gap-2">
+              專案組合管理系統 (PPM)
               <span class="kbd hidden md:inline-flex" title="按 N 新增專案"
-                >N</span
-              >
+                >N</span>
+              <span class="kbd hidden md:inline-flex" title="按 T 新增任務"
+                >T</span>
             </p>
           </div>
         </div>
 
         <div class="flex gap-2 md:gap-3 relative z-10">
+          <!-- 主題切換 -->
           <div
             class="flex bg-slate-100/80 dark:bg-slate-800/80 sakura:bg-pink-50/80 animal:bg-amber-50/80 p-1 rounded-xl border border-slate-200/50 backdrop-blur-sm"
           >
@@ -193,60 +195,64 @@
           <!-- 字體調整 -->
           <div
             class="flex bg-slate-100/80 dark:bg-slate-800/80 sakura:bg-pink-50/80 p-1 rounded-xl border border-slate-200/50 dark:border-slate-700/50 sakura:border-pink-200/50 backdrop-blur-sm"
-          >
-            <button
-              @click="adjustFont(-1)"
-              class="w-9 h-9 text-slate-400 hover:text-slate-600 dark:hover:text-white flex items-center justify-center transition-all btn-ripple"
-              title="縮小字體 (A-)"
-            >
-              <span class="text-xs font-bold">A-</span>
-            </button>
-            <div
-              class="w-px h-4 bg-slate-300 dark:bg-slate-600 self-center"
-            ></div>
-            <button
-              @click="adjustFont(1)"
-              class="w-9 h-9 text-slate-400 hover:text-slate-600 dark:hover:text-white flex items-center justify-center transition-all btn-ripple"
-              title="放大字體 (A+)"
-            >
-              <span class="text-base font-bold">A+</span>
-            </button>
+>
+              <button
+                @click="adjustFont(-1)"
+                class="w-9 h-9 text-slate-400 hover:text-slate-600 dark:hover:text-white flex items-center justify-center transition-all btn-ripple"
+                title="縮小字體 (A-)"
+              >
+                <span class="text-xs font-bold">A-</span>
+              </button>
+              <div
+                class="w-px h-4 bg-slate-300 dark:bg-slate-600 self-center"
+              ></div>
+              <button
+                @click="adjustFont(1)"
+                class="w-9 h-9 text-slate-400 hover:text-slate-600 dark:hover:text-white flex items-center justify-center transition-all btn-ripple"
+                title="放大字體 (A+)"
+              >
+                <span class="text-base font-bold">A+</span>
+              </button>
+            </div>
+            
+            <!-- 動作按鈕 -->
+            <div class="flex gap-1 md:gap-2">
+              <button
+                @click="exportData"
+                title="下載資料備份"
+                class="px-3 md:px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-xl text-sm font-bold transition-all flex items-center gap-2 btn-ripple shadow-md"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span class="hidden md:inline">備份</span>
+              </button>
+              <label
+                title="匯入備份資料"
+                class="px-3 md:px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-indigo-500/30 btn-ripple"
+              >
+                <i class="fa-solid fa-upload"></i>
+                <span class="hidden md:inline">匯入</span>
+                <input
+                  type="file"
+                  @change="importData"
+                  class="hidden"
+                  accept=".json"
+                />
+              </label>
+            </div>
           </div>
-          <button
-            @click="exportData"
-            title="下載資料備份 (JSON)"
-            class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-xl text-sm font-bold transition-all flex items-center gap-2 btn-ripple shadow-md"
-          >
-            <i class="fa-solid fa-download"></i>
-            <span class="hidden md:inline">備份</span>
-          </button>
-          <label
-            title="匯入備份資料"
-            class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-indigo-500/30 btn-ripple"
-          >
-            <i class="fa-solid fa-upload"></i>
-            <span class="hidden md:inline">匯入</span>
-            <input
-              type="file"
-              @change="importData"
-              class="hidden"
-              accept=".json"
-            />
-          </label>
-        </div>
-      </header>
+        </header>
 
-      <!-- Tabs -->
+        <!-- Tabs -->
       <nav
-        class="no-print flex gap-2 mb-8 border-b border-slate-200 dark:border-slate-700 pb-1 overflow-x-auto"
+        class="no-print flex gap-1 md:gap-2 mb-6 md:mb-8 border-b border-slate-200 dark:border-slate-700 pb-1 overflow-x-auto"
       >
         <button
           v-for="tab in tabs"
           :key="tab.id"
           @click="currentTab = tab.id"
-          :class="['px-6 py-3 text-sm font-bold rounded-t-lg transition-all border-b-2 whitespace-nowrap', currentTab === tab.id ? 'border-indigo-500 text-indigo-600 bg-indigo-50/50 dark:bg-slate-800 dark:text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-600']"
+          :class="['px-3 md:px-6 py-2.5 md:py-3 text-xs md:text-sm font-bold rounded-t-lg transition-all border-b-2 whitespace-nowrap', currentTab === tab.id ? 'border-indigo-500 text-indigo-600 bg-indigo-50/50 dark:bg-slate-800 dark:text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50']"
         >
-          <i :class="['fa-solid mr-2', tab.icon]"></i>{{tab.n}}
+          <i :class="['fa-solid mr-1.5', tab.icon]"></i><span class="hidden md:inline">{{tab.n}}</span><span class="md:hidden">{{ tab.id === 'time' ? '年度' : tab.id === 'calendar' ? '日曆' : tab.id === 'project' ? '專案' : tab.id === 'report' ? '報告' : '範本' }}</span>
         </button>
       </nav>
 
@@ -315,17 +321,23 @@
               <!-- 空狀態 -->
               <div
                 v-if="activeProjects.length === 0"
-                class="text-center py-16 opacity-40 bg-gradient-to-br from-slate-50 to-slate-100/50 dark:from-slate-800/50 dark:to-slate-800/30 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700"
+                class="text-center py-20 bg-gradient-to-br from-slate-50 to-slate-100/50 dark:from-slate-800/50 dark:to-slate-800/30 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700"
               >
-                <i
-                  class="fa-solid fa-calendar-xmark text-5xl mb-4 block text-slate-300"
-                ></i>
-                <div class="font-bold">目前無進行中的專案</div>
+                <div class="relative mb-6">
+                  <div class="w-24 h-24 mx-auto bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-calendar-plus text-4xl text-indigo-300 dark:text-indigo-500"></i>
+                  </div>
+                  <div class="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-lg">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                  </div>
+                </div>
+                <div class="text-lg font-bold text-slate-600 dark:text-slate-300 mb-2">目前無進行中的專案</div>
+                <div class="text-sm text-slate-400 mb-6 max-w-sm mx-auto">建立你的第一個專案，開始追蹤里程碑與任務進度</div>
                 <button
                   @click="showNewProjectModal = true"
-                  class="mt-4 text-sm text-indigo-500 font-bold hover:underline"
+                  class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all hover:-translate-y-1"
                 >
-                  + 建立第一個專案
+                  <i class="fa-solid fa-plus mr-2"></i>建立第一個專案
                 </button>
               </div>
               <!-- 專案時間軸 -->
@@ -449,35 +461,49 @@
                   :key="idx"
                   @click="selectDate(cell.date)"
                   :class="[
-                    'min-h-[100px] rounded-xl p-2 border transition-all cursor-pointer relative hover:shadow-md group flex flex-col',
+                    'min-h-[120px] rounded-xl p-3 border transition-all cursor-pointer relative hover:shadow-lg hover:scale-[1.02] group flex flex-col',
                     cell.currentMonth ? 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700' : 'bg-slate-50 dark:bg-slate-900 border-transparent opacity-50',
-                    selectedDate === cell.date ? 'ring-2 ring-indigo-500 ring-offset-2' : '',
+                    selectedDate === cell.date ? 'ring-2 ring-indigo-500 ring-offset-2 shadow-lg' : '',
                     cell.isToday ? 'bg-indigo-50/50 dark:bg-indigo-900/20' : ''
                   ]"
                 >
-                  <div class="flex justify-between items-start mb-2">
-                    <span :class="['text-sm font-bold w-6 h-6 flex items-center justify-center rounded-full', cell.isToday ? 'bg-indigo-500 text-white' : (cell.isHoliday ? 'text-rose-500 font-black' : 'text-slate-700 dark:text-slate-300')]">
+                  <div class="flex justify-between items-center mb-3">
+                    <span :class="['text-sm font-bold w-8 h-8 flex items-center justify-center rounded-full transition-all', cell.isToday ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/30' : (cell.isHoliday ? 'text-rose-500 font-black' : 'text-slate-700 dark:text-slate-300')]">
                       {{ cell.day }}
                     </span>
-                    <span v-if="cell.holidayName" class="text-[10px] transform scale-90 origin-right font-bold text-rose-500 bg-rose-50 dark:bg-rose-900/30 px-1.5 py-0.5 rounded whitespace-nowrap overflow-hidden max-w-[60px] text-ellipsis">
+                    <button 
+                      v-if="cell.currentMonth && !calendarTasks[cell.date]?.length"
+                      @click.stop="quickAddTask(cell.date)"
+                      class="opacity-0 group-hover:opacity-100 w-6 h-6 rounded-full bg-indigo-100 text-indigo-500 hover:bg-indigo-500 hover:text-white flex items-center justify-center transition-all text-xs"
+                      title="快速新增任務"
+                    >
+                      <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <span v-if="cell.holidayName" class="text-[9px] font-bold text-rose-500 bg-rose-50 dark:bg-rose-900/30 px-2 py-1 rounded whitespace-nowrap">
                       {{ cell.holidayName }}
                     </span>
                   </div>
                   
                   <!-- Task Indicators -->
-                  <div class="space-y-1">
+                  <div class="space-y-1.5 flex-1 overflow-hidden">
                     <div 
                       v-for="(task, tIdx) in calendarTasks[cell.date]" 
                       :key="tIdx"
-                      v-if="tIdx < 3"
-                      class="flex items-center gap-1"
+                      v-if="tIdx < 4"
+                      class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors cursor-pointer group/task"
+                      @click.stop="goToTask(task)"
                     >
-                      <div :class="['w-1.5 h-1.5 rounded-full shrink-0', getStatusDot(task.status)]"></div>
-                      <div class="text-[10px] text-slate-500 truncate font-medium">{{ task.name }}</div>
+                      <div :class="['w-2 h-2 rounded-full shrink-0 ring-1 ring-white dark:ring-slate-800', getStatusDot(task.status)]"></div>
+                      <div class="text-[11px] text-slate-600 dark:text-slate-300 truncate font-medium group-hover/task:text-indigo-600 dark:group-hover/task:text-indigo-400 transition-colors flex-1">{{ task.name }}</div>
                     </div>
-                    <div v-if="calendarTasks[cell.date]?.length > 3" class="text-[9px] text-slate-400 pl-2.5 font-bold">
-                      +{{ calendarTasks[cell.date].length - 3 }} 更多
+                    <div v-if="calendarTasks[cell.date]?.length > 4" class="text-[10px] text-indigo-500 font-semibold pl-1.5 cursor-pointer hover:underline">
+                      +{{ calendarTasks[cell.date].length - 4 }} 更多
                     </div>
+                  </div>
+                  
+                  <!-- Task Count Badge -->
+                  <div v-if="calendarTasks[cell.date]?.length > 0" class="absolute bottom-2 right-2 text-[9px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded-full">
+                    {{ calendarTasks[cell.date].length }}
                   </div>
                 </div>
               </div>
@@ -531,62 +557,85 @@
       >
         <!-- 左側列表 -->
         <aside class="lg:col-span-3 flex flex-col h-[calc(100vh-200px)]">
+          <!-- 快捷鍵提示 -->
+          <div class="text-[10px] text-slate-400 mb-2 flex items-center gap-3">
+            <span><kbd class="kbd !text-[9px] px-1.5">N</kbd> 新增專案</span>
+            <span><kbd class="kbd !text-[9px] px-1.5">T</kbd> 新增任務</span>
+            <span><kbd class="kbd !text-[9px] px-1.5">Tab</kbd> 切換視圖</span>
+          </div>
+          
           <button
             @click="showNewProjectModal = true"
-            class="w-full py-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-2xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-1 transition-all font-black text-sm flex items-center justify-center gap-2 mb-4 shrink-0 btn-ripple"
+            class="w-full py-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-2xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-1 transition-all font-black text-sm flex items-center justify-center gap-2 mb-4 shrink-0 btn-ripple group"
           >
-            <i class="fa-solid fa-plus"></i> 建立新專案
-            <span
-              class="kbd ml-1 bg-white/20 border-white/30 text-white text-[9px]"
-              >N</span
-            >
+            <i class="fa-solid fa-plus group-hover:scale-110 transition-transform"></i> 建立新專案
+            <span class="kbd ml-1 bg-white/20 border-white/30 text-white text-[9px] hidden sm:inline">N</span>
           </button>
 
           <!-- 搜尋框 -->
           <div class="relative mb-4 shrink-0">
-            <i
-              class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"
-            ></i>
+            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="🔍 搜尋專案名稱或客戶..."
-              class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-800 sakura:bg-white/80 border border-slate-200 dark:border-slate-700 sakura:border-pink-200 rounded-xl text-sm font-medium placeholder-slate-400 transition-all"
+              placeholder="搜尋專案名稱或客戶..."
+              class="w-full pl-10 pr-10 py-3 bg-white dark:bg-slate-800 sakura:bg-white/80 border border-slate-200 dark:border-slate-700 sakura:border-pink-200 rounded-xl text-sm font-medium placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
             />
+            <button 
+              v-if="searchQuery"
+              @click="searchQuery = ''"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
 
-          <div
-            class="flex p-1 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl mb-4 shrink-0 backdrop-blur-sm"
-          >
-            <button
-              @click="listFilter = 'active'"
-              :class="['flex-1 py-2 text-xs font-bold rounded-lg transition-all', listFilter === 'active' ? 'bg-white dark:bg-slate-700 sakura:bg-pink-100 shadow-md text-indigo-600 dark:text-white sakura:text-pink-600' : 'text-slate-400 hover:text-slate-600']"
+          <!-- 篩選器 -->
+          <div class="flex items-center gap-2 mb-4 shrink-0">
+            <div class="flex p-1 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl backdrop-blur-sm flex-1">
+              <button
+                @click="listFilter = 'active'"
+                :class="['flex-1 py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5', listFilter === 'active' ? 'bg-white dark:bg-slate-700 sakura:bg-pink-100 shadow-md text-indigo-600 dark:text-white sakura:text-pink-600' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50']"
+              >
+                <i class="fa-solid fa-play text-[10px]"></i> 進行中 ({{ activeProjects.length }})
+              </button>
+              <button
+                @click="listFilter = 'completed'"
+                :class="['flex-1 py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5', listFilter === 'completed' ? 'bg-white dark:bg-slate-700 sakura:bg-pink-100 shadow-md text-emerald-600 dark:text-white sakura:text-rose-500' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50']"
+              >
+                <i class="fa-solid fa-check text-[10px]"></i> 已結案
+              </button>
+            </div>
+            <button 
+              @click="sortProjects"
+              class="p-2.5 text-slate-400 hover:text-slate-600 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl transition-colors"
+              title="排序專案"
             >
-              <i class="fa-solid fa-play mr-1"></i> 🚀 進行中
-            </button>
-            <button
-              @click="listFilter = 'completed'"
-              :class="['flex-1 py-2 text-xs font-bold rounded-lg transition-all', listFilter === 'completed' ? 'bg-white dark:bg-slate-700 sakura:bg-pink-100 shadow-md text-emerald-600 dark:text-white sakura:text-rose-500' : 'text-slate-400 hover:text-slate-600']"
-            >
-              <i class="fa-solid fa-check mr-1"></i> ✅ 已結案
+              <i class="fa-solid fa-sort text-xs"></i>
             </button>
           </div>
-          <div class="space-y-3 overflow-y-auto pr-1 flex-1">
+
+          <!-- 專案列表 -->
+          <div class="space-y-2 overflow-y-auto pr-1 flex-1 custom-scroll">
             <div
               v-if="searchedProjects.length === 0"
-              class="text-center py-12 opacity-40"
+              class="text-center py-16"
             >
-              <i class="fa-solid fa-folder-open text-4xl mb-3 block"></i>
-              <div class="text-xs font-bold">
-                {{ searchQuery ? '找不到符合的專案' : '沒有' +
-                (listFilter==='active'?'進行中':'已結案') + '的專案' }}
+              <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700 rounded-2xl flex items-center justify-center">
+                <i class="fa-solid fa-folder-open text-3xl text-slate-300 dark:text-slate-500"></i>
+              </div>
+              <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                {{ searchQuery ? '找不到符合的專案' : '還沒有' + (listFilter==='active'?'進行中':'已結案') + '的專案' }}
+              </div>
+              <div class="text-xs text-slate-400 mb-4">
+                {{ searchQuery ? '試著調整搜尋條件' : '建立一個新專案開始追蹤你的進度' }}
               </div>
               <button
                 v-if="!searchQuery && listFilter==='active'"
                 @click="showNewProjectModal = true"
-                class="mt-3 text-xs text-indigo-500 font-bold hover:underline"
+                class="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold rounded-lg transition-colors"
               >
-                + 建立第一個專案
+                <i class="fa-solid fa-plus mr-1"></i> 建立第一個專案
               </button>
             </div>
             <div
@@ -595,43 +644,51 @@
               @click="selectedPid = p.id"
               @keyup.enter="selectedPid = p.id"
               tabindex="0"
-              :class="['p-4 rounded-2xl cursor-pointer transition-all border-l-4 group relative overflow-hidden hover-lift focus-visible:ring-2 focus-visible:ring-indigo-500 outline-none', selectedPid === p.id ? themeClasses.activeItem : themeClasses.inactiveItem]"
-              :style="{ animationDelay: index * 50 + 'ms' }"
+              :class="[
+                'p-4 rounded-2xl cursor-pointer transition-all border-l-4 group relative overflow-hidden hover:bg-slate-50 dark:hover:bg-slate-800/50 focus-visible:ring-2 focus-visible:ring-indigo-500 outline-none',
+                selectedPid === p.id 
+                  ? themeClasses.activeItem + ' shadow-md' 
+                  : 'border-transparent hover:border-slate-200 dark:hover:border-slate-700 bg-white dark:bg-slate-800/30'
+              ]"
+              :style="{ animationDelay: index * 30 + 'ms' }"
             >
-              <div class="flex justify-between items-start mb-2 relative z-10">
-                <div class="font-bold truncate pr-2 text-sm">{{ p.name }}</div>
-                <div
-                  :class="['text-[10px] font-black px-2 py-0.5 rounded-full', calculateProgress(p) === 100 ? 'bg-emerald-100 text-emerald-600' : 'bg-indigo-100 text-indigo-600']"
-                >
+              <!-- Progress Bar Background -->
+              <div class="absolute inset-x-0 top-0 h-1 bg-slate-100 dark:bg-slate-700">
+                <div 
+                  class="h-full transition-all duration-500"
+                  :class="calculateProgress(p) === 100 ? 'bg-emerald-500' : 'bg-indigo-500'"
+                  :style="{ width: calculateProgress(p) + '%' }"
+                ></div>
+              </div>
+              
+              <div class="flex items-start justify-between mb-2 relative z-10">
+                <div class="flex items-center gap-2 flex-1 min-w-0">
+                  <div :class="['w-2 h-2 rounded-full shrink-0', calculateProgress(p) === 100 ? 'bg-emerald-500' : 'bg-indigo-500']"></div>
+                  <div class="font-bold truncate text-sm text-slate-700 dark:text-slate-200">{{ p.name }}</div>
+                </div>
+                <div class="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" :class="calculateProgress(p) === 100 ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400'">
                   {{ calculateProgress(p) }}%
                 </div>
               </div>
-              <div
-                v-if="p.org"
-                class="text-[10px] text-slate-400 mb-2 truncate relative z-10"
-              >
-                <i class="fa-solid fa-building mr-1"></i>{{ p.org }}
+              
+              <div v-if="p.org" class="text-[11px] text-slate-400 mb-2 truncate relative z-10 flex items-center gap-1">
+                <i class="fa-solid fa-building text-[10px]"></i>{{ p.org }}
               </div>
-              <div
-                class="flex gap-2 text-[10px] opacity-60 relative z-10 font-bold uppercase"
-              >
-                <span
-                  v-if="p.status === 'completed'"
-                  class="text-emerald-600 bg-emerald-100 px-1 rounded"
-                  ><i class="fa-solid fa-check-double mr-1"></i>已結案</span
-                >
-                <span
-                  v-else-if="getRiskCount(p).blocked > 0"
-                  class="text-rose-500"
-                  ><i class="fa-solid fa-ban mr-1"></i>{{
-                  getRiskCount(p).blocked }} 卡關</span
-                >
-                <span v-else class="text-slate-500">進行中</span>
+              
+              <div class="flex items-center gap-2 text-[10px] relative z-10 font-semibold">
+                <span v-if="p.status === 'completed'" class="text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i class="fa-solid fa-check-double text-[8px]"></i>已結案
+                </span>
+                <span v-else-if="getRiskCount(p).blocked > 0" class="text-rose-500 bg-rose-100 dark:bg-rose-900/30 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i class="fa-solid fa-ban text-[8px]"></i>{{ getRiskCount(p).blocked }} 卡關
+                </span>
+                <span v-else-if="getRiskCount(p).risk > 0" class="text-amber-500 bg-amber-100 dark:bg-amber-900/30 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i class="fa-solid fa-triangle-exclamation text-[8px]"></i>{{ getRiskCount(p).risk }} 風險
+                </span>
+                <span v-else class="text-emerald-500 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i class="fa-solid fa-play text-[8px]"></i>進行中
+                </span>
               </div>
-              <div
-                class="absolute bottom-0 left-0 h-1 bg-indigo-500/20 transition-all duration-500"
-                :style="{ width: calculateProgress(p) + '%' }"
-              ></div>
             </div>
           </div>
         </aside>
@@ -866,16 +923,19 @@
               </div>
 
               <div class="shrink-0 flex items-center">
-                <select
-                  v-model="act.status"
-                  :class="['w-28 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border outline-none transition-all', getStatusBtnClass(act.status)]"
-                >
-                  <option value="pending">待辦</option>
-                  <option value="ontrack">正常</option>
-                  <option value="risk">風險</option>
-                  <option value="blocked">卡關</option>
-                  <option value="done">完成</option>
-                </select>
+                <div class="relative">
+                  <select
+                    v-model="act.status"
+                    :class="['w-32 py-2 px-2 rounded-lg text-[10px] font-bold border outline-none transition-all appearance-none cursor-pointer', getStatusBtnClass(act.status)]"
+                  >
+                    <option value="pending">⏳ 待辦</option>
+                    <option value="ontrack">▶ 正常</option>
+                    <option value="risk">⚠ 風險</option>
+                    <option value="blocked">🚫 卡關</option>
+                    <option value="done">✓ 完成</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down text-[8px] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400"></i>
+                </div>
               </div>
               <div class="flex gap-2 shrink-0">
                 <input
