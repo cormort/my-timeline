@@ -284,7 +284,9 @@
               >
                 <i class="fa-solid fa-chart-gantt"></i>
               </div>
-              <span>🗓️ {{ new Date().getFullYear() }} 年度專案全覽 🌈</span>
+              <button @click="viewYear--" title="前一年" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+              <span>🗓️ {{ viewYear }} 年度專案全覽 🌈</span>
+              <button @click="viewYear++" title="後一年" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs"><i class="fa-solid fa-chevron-right"></i></button>
               <span
                 class="text-xs font-medium bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 sakura:bg-pink-100 sakura:text-pink-600 px-2 py-0.5 rounded-full"
                 >🔥 {{ activeProjects.length }} 進行中</span
@@ -321,10 +323,10 @@
                 <div
                   v-for="m in 12"
                   :key="m"
-                  :class="['flex-1 text-center py-3 text-xs font-black tracking-wide transition-all relative', m === new Date().getMonth() + 1 ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 hover:text-slate-600']"
+                  :class="['flex-1 text-center py-3 text-xs font-black tracking-wide transition-all relative', isCurrentYear && m === new Date().getMonth() + 1 ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 hover:text-slate-600']"
                 >
-                  <span :class="[m === new Date().getMonth() + 1 ? 'bg-indigo-500 text-white px-2.5 py-1 rounded-full shadow-md' : '']">{{m}}月</span>
-                  <div v-if="m === new Date().getMonth() + 1" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full"></div>
+                  <span :class="[isCurrentYear && m === new Date().getMonth() + 1 ? 'bg-indigo-500 text-white px-2.5 py-1 rounded-full shadow-md' : '']">{{m}}月</span>
+                  <div v-if="isCurrentYear && m === new Date().getMonth() + 1" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full"></div>
                 </div>
               </div>
               <!-- 空狀態 -->
@@ -377,7 +379,7 @@
                 </div>
                 <!-- 里程碑節點 -->
                 <div
-                  v-for="act in p.activities"
+                  v-for="act in getActivitiesInYear(p)"
                   :key="act.id"
                   class="absolute top-1/2 -translate-y-1/2 group/point z-10"
                   :style="{ left: getYearPos(act.date) + '%' }"
@@ -496,9 +498,8 @@
                   <!-- Task Indicators -->
                   <div class="space-y-1.5 flex-1 overflow-hidden">
                     <div 
-                      v-for="(task, tIdx) in calendarTasks[cell.date]" 
+                      v-for="(task, tIdx) in (calendarTasks[cell.date] || []).slice(0, 4)" 
                       :key="tIdx"
-                      v-if="tIdx < 4"
                       class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors cursor-pointer group/task"
                       @click.stop="goToTask(task)"
                     >
@@ -1101,7 +1102,7 @@
                 📊 {{ activeProject.name }}
               </h2>
               <div class="text-sm opacity-60 font-bold uppercase tracking-wide">
-                {{ activeProject.org || '未設定' }} | 2026 📈 執行報告
+                {{ activeProject.org || '未設定' }} | 📈 執行報告
               </div>
             </div>
             <div class="flex gap-2">
@@ -1112,7 +1113,7 @@
                 <i class="fa-solid fa-file-excel"></i>匯出 Excel
               </button>
               <button
-                @click="window.print()"
+                @click="printReport"
                 class="no-print px-6 py-3 bg-slate-800 text-white rounded-xl font-bold shadow hover:bg-slate-700 text-sm flex items-center gap-2"
               >
                 <i class="fa-solid fa-print"></i>列印
@@ -1205,9 +1206,15 @@
           </div>
 
           <div class="space-y-8">
-            <h4 class="text-xs font-black opacity-40 uppercase border-b pb-2">
-              執行明細
-            </h4>
+            <div class="flex items-center gap-2 border-b pb-2">
+              <h4 class="text-xs font-black opacity-40 uppercase">
+                {{ viewYear }} 年執行明細
+              </h4>
+              <div class="no-print flex gap-1">
+                <button @click="viewYear--" title="前一年" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+                <button @click="viewYear++" title="後一年" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
             <div
               v-for="month in 12"
               :key="month"

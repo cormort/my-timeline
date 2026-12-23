@@ -150,6 +150,8 @@ createApp({
       calendarDate: dayjs(),
       selectedDate: dayjs().format("YYYY-MM-DD"),
       holidays: {},
+      // 年度全覽與報告明細所檢視的年份
+      viewYear: dayjs().year(),
     };
   },
 
@@ -228,7 +230,7 @@ createApp({
       return dayjs().format("YYYY-MM-DD");
     },
     isCurrentYear() {
-      return dayjs().year() === 2026;
+      return dayjs().year() === this.viewYear;
     },
     themeClasses() {
       const isForest = this.theme === "forest";
@@ -348,6 +350,9 @@ createApp({
         this.initCharts();
       }
     },
+    calendarDate(val, old) {
+      if (val.year() !== old.year()) this.fetchHolidays(val.year());
+    },
     projects: {
       handler(val) {
         localStorage.setItem("pm-projects-v2", JSON.stringify(val));
@@ -379,8 +384,14 @@ createApp({
     },
 
     getYearPos(date) {
-      const diff = dayjs(date).diff(dayjs("2026-01-01"), "day");
-      return Math.min(100, Math.max(0, (diff / 365) * 100));
+      const start = dayjs(`${this.viewYear}-01-01`);
+      const daysInYear = start.add(1, "year").diff(start, "day");
+      const diff = dayjs(date).diff(start, "day");
+      return Math.min(100, Math.max(0, (diff / daysInYear) * 100));
+    },
+
+    getActivitiesInYear(p) {
+      return p.activities.filter((a) => dayjs(a.date).year() === this.viewYear);
     },
 
     getRiskCount(p) {
@@ -393,7 +404,7 @@ createApp({
 
     getActivitiesByMonth(month) {
       if (!this.activeProject) return [];
-      return this.activeProject.activities.filter(
+      return this.getActivitiesInYear(this.activeProject).filter(
         (a) => dayjs(a.date).month() + 1 === month
       );
     },
@@ -771,7 +782,7 @@ createApp({
       if (!this.activeTemplate) return;
       this.activeTemplate.activities.push({
         id: Date.now(),
-        date: "2026-01-01",
+        date: `${dayjs().year()}-01-01`,
         name: "新節點",
         type: "activity",
         owner: "",
@@ -802,7 +813,7 @@ createApp({
       this.activeProject.activities.push({
         id: Date.now(),
         name: "",
-        date: dayjs().year(2026).format("YYYY-MM-DD"),
+        date: dayjs().format("YYYY-MM-DD"),
         status: "pending",
         owner: "",
         type: "activity",
@@ -923,6 +934,36 @@ createApp({
       link.download = `PM_System_Backup_${dayjs().format("YYYYMMDD")}.json`;
       link.click();
       this.showToastMsg("完整系統備份 (JSON) 已下載");
+    },
+
+    exportToExcel() {
+      const p = this.activeProject;
+      const riskText = { high: "高", med: "中", low: "低" };
+      const tasks = [
+        ["日期", "類型", "任務名稱", "負責人", "狀態", "備註"],
+        ...p.activities.map((a) => [
+          a.date,
+          a.type === "deadline" ? "里程碑" : "任務",
+          a.name,
+          a.owner,
+          this.statusText(a.status),
+          a.note,
+        ]),
+      ];
+      const risks = [
+        ["等級", "風險內容", "緩解對策"],
+        ...(p.risks || []).map((r) => [riskText[r.level], r.desc, r.action]),
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tasks), "任務");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(risks), "風險");
+      const safeName = p.name.replace(/[\\/:*?"<>|]/g, "_") || "專案";
+      XLSX.writeFile(wb, `${safeName}_${dayjs().format("YYYYMMDD")}.xlsx`);
+      this.showToastMsg("Excel 報告已下載");
+    },
+
+    printReport() {
+      window.print();
     },
 
     importData(event) {
@@ -1165,10 +1206,10 @@ createApp({
     },
 
     // --- 日曆操作 ---
-    async fetchHolidays() {
+    async fetchHolidays(year) {
       try {
-        // 使用 GitHub CDN 抓取 2026 年台灣行事曆
-        const res = await fetch("https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/2026.json");
+        // 使用 GitHub CDN 抓取指定年份的台灣行事曆
+        const res = await fetch(`https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/${year}.json`);
         const data = await res.json();
         // 格式處理： { date: "20260101", description: "...", isHoliday: true }
         data.forEach(d => {
@@ -1232,7 +1273,7 @@ createApp({
     }
 
     // 抓取假日資料
-    this.fetchHolidays();
+    this.fetchHolidays(this.calendarDate.year());
 
     // 初始化主題類別
     if (this.theme !== "light") {
