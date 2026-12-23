@@ -106,6 +106,45 @@ const EMPTY_TEMPLATE = {
 const DEFAULT_TEMPLATE = MILESTONE_TEMPLATE;
 
 // ============================================
+// 資料驗證與讀取
+// ============================================
+// 檢查專案／範本清單：缺少的陣列補空值，結構不符則丟出錯誤
+function validateList(list) {
+  if (!Array.isArray(list)) throw new Error("清單格式錯誤");
+  return list.map((item) => {
+    if (item?.id == null || typeof item.name !== "string") {
+      throw new Error("項目缺少 id 或名稱");
+    }
+    const result = { ...item };
+    ["contacts", "risks", "activities"].forEach((key) => {
+      result[key] = item[key] ?? [];
+      if (
+        !Array.isArray(result[key]) ||
+        result[key].some((x) => !x || typeof x !== "object")
+      ) {
+        throw new Error(`${key} 格式錯誤`);
+      }
+    });
+    return result;
+  });
+}
+
+const corruptKeys = [];
+
+// 讀取失敗時保留原始內容於 <key>-corrupt，避免之後的自動儲存將其覆蓋
+function loadList(key) {
+  const raw = localStorage.getItem(key);
+  try {
+    return validateList(JSON.parse(raw) || []);
+  } catch (err) {
+    console.error(`Failed to load ${key}:`, err);
+    localStorage.setItem(`${key}-corrupt`, raw);
+    corruptKeys.push(`${key}-corrupt`);
+    return [];
+  }
+}
+
+// ============================================
 // Vue 應用程式
 // ============================================
 createApp({
@@ -127,9 +166,10 @@ createApp({
       toastMessage: "",
       listFilter: "active",
       showNewProjectModal: false,
-      projects: JSON.parse(localStorage.getItem("pm-projects-v2")) || [],
+      newProjectStart: "",
+      projects: loadList("pm-projects-v2"),
       templates: (() => {
-        const saved = JSON.parse(localStorage.getItem("pm-templates-v1")) || [];
+        const saved = loadList("pm-templates-v1");
         // 確保預設範本始終存在
         const defaultExists = saved.some(t => t.id === MILESTONE_TEMPLATE.id);
         if (!defaultExists) {
@@ -349,6 +389,9 @@ createApp({
       if (val === "report") {
         this.initCharts();
       }
+    },
+    showNewProjectModal(val) {
+      if (val) this.newProjectStart = dayjs().format("YYYY-MM-DD");
     },
     calendarDate(val, old) {
       if (val.year() !== old.year()) this.fetchHolidays(val.year());
@@ -642,26 +685,14 @@ createApp({
         this.showNewProjectModal = true;
         return;
       }
-      // 如果有選中的專案，直接新增任務
-      if (this.activeProject) {
-        this.selectedPid = this.activeProject.id;
-        this.addActivity();
-        // 設定日期
-        const newAct = this.activeProject.activities[this.activeProject.activities.length - 1];
-        if (newAct) {
-          newAct.date = date;
-        }
-        this.showToastMsg(`已新增任務至 ${date}`);
-      } else {
-        // 選取第一個專案
+      // 未選中專案或選中的已結案時，改用第一個進行中的專案
+      if (!this.activeProject || this.isArchived) {
         this.selectedPid = this.activeProjects[0].id;
-        this.addActivity();
-        const newAct = this.activeProject.activities[this.activeProject.activities.length - 1];
-        if (newAct) {
-          newAct.date = date;
-        }
-        this.showToastMsg(`已新增任務至 ${date}`);
+        this.listFilter = "active";
       }
+      this.addActivity();
+      this.activeProject.activities.at(-1).date = date;
+      this.showToastMsg(`已新增任務至 ${date}`);
       this.currentTab = 'project';
     },
 
@@ -700,8 +731,14 @@ createApp({
         activities: [],
       };
       if (tpl && tpl.activities) {
+        // 以最早的任務對齊開始日，其餘依原間隔順延；未填開始日則沿用範本日期
+        const firstDate = tpl.activities.map((a) => a.date).filter(Boolean).sort()[0];
+        const offset = this.newProjectStart
+          ? dayjs(this.newProjectStart).diff(firstDate, "day")
+          : 0;
         newProject.activities = tpl.activities.map((a) => ({
           ...a,
+          date: a.date && dayjs(a.date).add(offset, "day").format("YYYY-MM-DD"),
           id: id + Math.random(),
           status: "pending",
           showStatusMenu: false,
@@ -971,15 +1008,23 @@ createApp({
       reader.onload = (e) => {
         try {
           const data = JSON.parse(e.target.result);
-          if (data.projects) {
-            this.projects = data.projects;
-            this.templates = data.templates || this.templates;
-          } else if (Array.isArray(data)) {
-            this.projects = data;
+          const projects = validateList(Array.isArray(data) ? data : data.projects);
+          const templates = data.templates
+            ? validateList(data.templates)
+            : this.templates;
+          if (
+            confirm(
+              `備份內有 ${projects.length} 個專案，匯入後將取代目前的 ${this.projects.length} 個專案${data.templates ? "與所有範本" : ""}，且無法復原。\n確定要匯入嗎？`
+            )
+          ) {
+            this.projects = projects;
+            this.templates = templates;
+            this.selectedPid = projects[0]?.id ?? null;
+            this.selectedTplId = null;
+            this.showToastMsg("資料還原成功！");
           }
-          this.showToastMsg("資料還原成功！");
         } catch (err) {
-          alert("檔案格式錯誤");
+          alert("檔案格式錯誤，未變更任何資料");
         }
         event.target.value = "";
       };
@@ -1267,6 +1312,12 @@ createApp({
   // 生命週期
   // ============================================
   mounted() {
+    if (corruptKeys.length) {
+      alert(
+        `部分資料無法讀取，原始內容已保留在瀏覽器 localStorage：\n${corruptKeys.join("\n")}\n可使用先前的備份檔匯入還原。`
+      );
+    }
+
     // 預設選取第一個專案
     if (this.projects.length) {
       this.selectedPid = this.projects[0].id;

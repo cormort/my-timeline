@@ -85,6 +85,17 @@
             <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
             建立新專案
           </h3>
+          <label class="flex flex-wrap items-center gap-3 mb-6 text-sm font-bold">
+            專案開始日
+            <input
+              type="date"
+              v-model="newProjectStart"
+              class="bg-white text-slate-700 border border-slate-200 rounded-lg px-3 py-1.5 text-sm"
+            />
+            <span class="text-xs font-normal opacity-60"
+              >範本任務依此日順延；留空則沿用範本日期</span
+            >
+          </label>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             <button
               @click="createFromTemplate(null)"
@@ -769,6 +780,8 @@
             </div>
           </div>
 
+          <!-- 結案後停用所有編輯控制項 -->
+          <fieldset :disabled="isArchived" class="contents">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div
               :class="[themeClasses.innerCard, 'p-5 rounded-2xl border shadow-sm']"
@@ -902,7 +915,7 @@
             <div
               v-for="(act, idx) in sortedActivities"
               :key="act.id"
-              draggable="true"
+              :draggable="!isArchived"
               @dragstart="handleDragStart(idx)"
               @dragenter="handleDragEnter(idx)"
               @dragover.prevent
@@ -1033,7 +1046,7 @@
                 <div
                   v-for="act in col.items"
                   :key="act.id"
-                  draggable="true"
+                  :draggable="!isArchived"
                   @dragstart="handleKanbanDragStart(act)"
                   @dragend="handleKanbanDragEnd"
                   :class="[themeClasses.innerCard, 'p-3 rounded-xl border shadow-sm cursor-grab active:cursor-grabbing hover-lift']"
@@ -1071,6 +1084,7 @@
               </div>
             </div>
           </div>
+          </fieldset>
         </article>
 
         <div
